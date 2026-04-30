@@ -1,0 +1,70 @@
+-- CC distribution platform seed data
+-- Version: v1.1
+
+SET NAMES utf8mb4;
+
+INSERT INTO commission_pool_accounts (pool_name, balance, total_in, total_out, allow_overdraft, status)
+VALUES ('default', 0.00, 0.00, 0.00, 0, 'active')
+ON DUPLICATE KEY UPDATE pool_name = VALUES(pool_name);
+
+INSERT INTO system_configs (config_key, config_value, value_type, description, is_public) VALUES
+('entry_fee', '300', 'number', '众筹者入场金额', 0),
+('parent_principal_return', '100', 'number', '充值后返还上级本金金额', 0),
+('upward_bonus_total', '200', 'number', '向上多级分账总额', 0),
+('upward_bonus_level_1', '50', 'number', '向上第1级分账金额', 0),
+('upward_bonus_level_2', '50', 'number', '向上第2级分账金额', 0),
+('upward_bonus_level_3', '50', 'number', '向上第3级分账金额', 0),
+('upward_bonus_level_4', '50', 'number', '向上第4级分账金额', 0),
+('volunteer_commission', '300', 'number', '志愿者直推佣金', 0),
+('volunteer_commission_trigger', 'registered', 'string', '志愿者佣金触发条件：registered/real_name_verified/participant_activated', 0),
+('volunteer_withdraw_min_amount', '300', 'number', '志愿者提现最低金额', 0),
+('target_bonus', '16200', 'number', 'L5目标收益', 0),
+('target_bonus_settlement_mode', 'pending_review', 'string', 'L5收益结算方式，默认生成待提现收益', 0),
+('target_bonus_required_direct_children', '3', 'number', 'L5收益发放所需完成的有效直接下级数', 0),
+('platform_fee_type', 'percent', 'string', '平台费类型：fixed/percent', 0),
+('platform_fee_percent', '2', 'number', '平台费百分比', 0),
+('platform_fee_fixed', '300', 'number', '平台费固定金额', 0),
+('deposit_amount', '1200', 'number', '押金金额', 0),
+('deposit_task_total_days', '90', 'number', '押金任务总时长', 0),
+('deposit_task_required_invites', '6', 'number', '押金任务总推荐人数', 0),
+('deposit_refund_required_invites', '4', 'number', '押金返还所需推荐人数', 0),
+('deposit_refund_amount_per_invite', '300', 'number', '每完成1人返还的押金金额', 0),
+('deposit_stage_days', '30', 'number', '押金任务阶段周期', 0),
+('deposit_stage_required_invites', '2', 'number', '每阶段需推荐人数', 0),
+('deposit_stage_deduct_amount', '300', 'number', '每阶段未达标扣款金额', 0),
+('failed_deposit_pool_mode', 'deduct_amount', 'string', '失效押金入池方式：deduct_amount/remaining_deposit/fixed_amount', 0),
+('failed_deposit_pool_fixed_amount', '300', 'number', '失效押金固定入池金额', 0),
+('failed_principal_pool_mode', 'full_entry_fee', 'string', '失效本金入池方式：full_entry_fee/fixed_amount', 0),
+('failed_principal_pool_fixed_amount', '300', 'number', '失效本金固定入池金额', 0),
+('restart_deposit_amount', '1200', 'number', '失效后重新成为众筹者需缴纳金额', 0),
+('restart_deposit_task_days', '60', 'number', '重新参与押金任务总天数', 0),
+('restart_deposit_task_invites', '4', 'number', '重新参与押金任务需推荐人数', 0),
+('invalid_wait_days', '28', 'number', '失效后等待系统分配天数', 0),
+('commission_pool_allow_overdraft', 'false', 'boolean', '佣金资金池是否允许透支', 0),
+('same_device_register_limit', '1', 'number', '同设备允许注册账号数', 0),
+('same_ip_register_limit', '1', 'number', '同IP允许注册账号数', 0),
+('same_real_name_register_limit', '1', 'number', '同实名允许注册账号数', 0),
+('phone_sms_verify_enabled', 'false', 'boolean', '手机号是否启用短信验证码', 0),
+('enabled_languages', 'zh,en', 'csv', '前台启用语言', 1),
+('global_country_display_enabled', 'true', 'boolean', '是否展示全球参与氛围相关内容', 1),
+('payment_methods_enabled', 'usdt,alipay,wechat', 'csv', '实际开放充值方式', 1),
+('payment_methods_display_only', 'paypal,credit_card', 'csv', '仅展示但未开放的支付方式', 1),
+('payment_unavailable_message', '未对您所在地区开放。', 'string', '支付方式未开放提示', 1),
+('withdraw_methods_enabled', 'alipay,bank_card', 'csv', '实际开放提现方式', 1),
+('withdraw_methods_display_only', 'paypal,credit_card', 'csv', '仅展示但未开放的提现方式', 1),
+('withdraw_unavailable_message', '暂未对您所在地区开放。', 'string', '提现方式未开放提示', 1),
+('manual_withdraw_review_required', 'true', 'boolean', '提现是否必须人工审核', 0),
+('anti_multi_account_warning_text', '凡经系统大数据识别并经人工审核判定为一人多账号的所有账号情况，平台可按规则冻结、罚没或注销相关账号。', 'string', '一人多号风控提示文案', 1),
+('l2_required_invites', '3', 'number', 'L2所需累计有效下级数', 0),
+('l3_required_invites', '9', 'number', 'L3所需累计有效下级数', 0),
+('l4_required_invites', '27', 'number', 'L4所需累计有效下级数', 0),
+('l5_required_invites', '81', 'number', 'L5所需累计有效下级数', 0),
+('l2_days', '7', 'number', 'L2共用时间', 0),
+('l3_days', '14', 'number', 'L3共用时间', 0),
+('l4_days', '21', 'number', 'L4共用时间', 0),
+('l5_days', '28', 'number', 'L5共用时间', 0)
+ON DUPLICATE KEY UPDATE
+  config_value = VALUES(config_value),
+  value_type = VALUES(value_type),
+  description = VALUES(description),
+  is_public = VALUES(is_public);
